@@ -47,9 +47,14 @@ h1{font-size:clamp(46px,7.4vw,92px);font-weight:800}
 h1 span{display:block;color:var(--signal)}
 .lede{margin:26px 0 34px;max-width:540px;color:var(--mute);font-size:19px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.photo{position:relative;justify-self:center;width:min(100%,340px)}
-.photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--signal);border-radius:24px;opacity:.55}
-.photo img{position:relative;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.photo{position:relative;justify-self:center;width:min(100%,430px)}
+.photo img{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%),linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 98%),linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%);
+  mask-composite:intersect;
+  filter:saturate(.9) contrast(1.03)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 35%,transparent 40%,rgba(13,27,42,.55) 100%)}
 
 /* the one orchestrated load sequence */
 .in{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.11s + .15s)}
@@ -85,9 +90,25 @@ h2{font-size:clamp(34px,4.6vw,52px);font-weight:700;margin-bottom:14px}
 .job details summary{cursor:pointer;color:var(--signal);font-weight:600;margin-top:14px;width:max-content}
 .job details ul{margin-top:12px}
 
+/* project */
+.proj{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:40px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--ink2),var(--ink))}
+.proj h3{font-size:30px;margin:6px 0 14px}
+.proj p{color:var(--mute)}
+.tag{color:var(--amber);font-weight:600;font-size:15px}
+.roles{display:grid;gap:14px;margin-top:22px}
+.roles div{padding:14px 18px;border-left:3px solid var(--signal);background:rgba(60,214,196,.07);border-radius:0 10px 10px 0}
+.roles b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.roles span{color:var(--mute);font-size:15px}
+.controls{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.controls li{padding:16px;border:1px solid var(--line);border-radius:12px;font-weight:500;display:flex;align-items:center;gap:10px;transition:border-color .2s,transform .2s}
+.controls li:hover{border-color:var(--signal);transform:translateY(-3px)}
+.controls li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none}
+.controls li.wide{grid-column:1/-1;background:rgba(245,184,74,.08);border-color:rgba(245,184,74,.35)}
+.controls li.wide::before{background:var(--amber)}
+
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.sk{padding:26px;border:1px solid var(--line);border-radius:var(--r)}
+.sk{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink)}
 .sk h3{font-size:21px;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:5px 13px;border-radius:999px;background:rgba(60,214,196,.1);border:1px solid rgba(60,214,196,.28);font-size:14.5px;transition:background .2s,transform .2s}
@@ -97,7 +118,7 @@ h2{font-size:clamp(34px,4.6vw,52px);font-weight:700;margin-bottom:14px}
 
 /* credentials + contact */
 .cred{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.cred div{padding:22px;border-radius:var(--r);background:var(--ink)}
+.cred div{padding:22px;border-radius:var(--r);background:var(--ink2)}
 .cred b{display:block;font:700 20px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
 .cred span{color:var(--mute);font-size:15px}
 .contact{text-align:center}
@@ -108,8 +129,9 @@ footer{padding:28px 0;text-align:center;color:var(--mute);font-size:14px;border-
 
 @media(max-width:860px){
   nav ul{display:none}
+  .proj{grid-template-columns:1fr;padding:26px}
   .hero .wrap,.about{grid-template-columns:1fr}
-  .photo{order:-1;width:min(70%,260px);justify-self:start;margin-bottom:10px}
+  .photo{order:-1;width:min(86%,340px);justify-self:center;margin-bottom:-30px}
   .stats,.cred{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr}
   section{padding:72px 0}
@@ -129,6 +151,7 @@ footer{padding:28px 0;text-align:center;color:var(--mute);font-size:14px;border-
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -233,7 +256,28 @@ footer{padding:28px 0;text-align:center;color:var(--mute);font-size:14px;border-
   </div>
 </section>
 
-<section id="skills">
+<section id="projects">
+  <div class="wrap">
+    <h2>Project</h2>
+    <p class="sub">Protecting company data on every laptop, without slowing people down.</p>
+    <div class="proj">
+      <div>
+        <span class="tag">Data Loss Prevention (DLP) · Bhanzu</span>
+        <h3>Endpoint DLP rollout</h3>
+        <p>A data loss prevention programme to stop sensitive company files leaving through everyday channels on staff Windows and macOS devices.</p>
+        <div class="roles">
+          <div><b>Creation: assisted</b><span>Helped define the policies and approach with the team.</span></div>
+          <div><b>Deployment: main role</b><span>Rolled the DLP agents out to Windows and macOS endpoints and enforced the policies.</span></div>
+        </div>
+      </div>
+      <ul class="controls" aria-label="Channels controlled by the DLP policies">
+        <li>USB devices</li><li>Clipboard</li><li>File transfer</li><li>Printing</li><li class="wide">Screenshots</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
   <div class="wrap">
     <h2>Skills</h2>
     <p class="sub">The tools I use every day to keep users connected and data safe.</p>
@@ -266,7 +310,7 @@ footer{padding:28px 0;text-align:center;color:var(--mute);font-size:14px;border-
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Education and training</h2>
     <p class="sub" style="margin-bottom:32px">The foundation behind the hands-on work.</p>
